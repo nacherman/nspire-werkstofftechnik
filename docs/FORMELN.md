@@ -1,6 +1,6 @@
 # Formelübersicht WZT-Rechner
 
-Alle Formeln, Umstellungen, Grössen, Einheiten und Wertelisten des Programms. Jede Umstellung ist numerisch gegen die Grundformel geprüft.
+Automatisch erzeugt aus `src/data.py` (`python gen_formeln.py`). Jede Umstellung wird beim Build numerisch gegen die Grundformel geprüft.
 
 | Nr | Thema | Formeln | Umstellungen | Beispiele |
 |---:|---|---:|---:|---:|

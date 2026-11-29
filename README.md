@@ -54,9 +54,14 @@ Auf dem Rechner: **Home → Meine Dokumente → WZT** öffnen. Getestet mit OS *
 | Nr | Element | Erklärung |
 |---|---|---|
 | 1 | Titelleiste | Programmname, rechts die eingestellten signifikanten Stellen |
-| 2 | Themenliste | 15 Themen plus *Suche*, *Einstellungen*, *Hilfe*. Mit ↑↓ wählen, mit **Enter** öffnen |
+| 2 | Themenliste | 15 Themen plus *Suche*, *Einstellungen*, *Hilfe*. Mit ↑↓ wählen und **Enter**, oder **Nummer tippen**: `1` springt zu 1, nochmals `1` (innert 1,5 s) springt zu 11, dann **Enter**. Rechts in der Titelleiste erscheint dabei «Nr 11_» |
 | 3 | Bildlaufleiste | zeigt, wo man in der Liste ist (die Liste ist länger als der Bildschirm) |
 | 4 | Fusszeile | Tastenhinweise. Tippt man einen **Buchstaben**, startet direkt die Suche |
+
+**Nummernwahl:**
+- Ungültige Nummern werden ignoriert, z. B. `0` oder `1`,`9` (19 gibt es nicht; daraus wird 9).
+- Nach 1,5 s Pause beginnt die Eingabe neu.
+- Die Pfeiltasten löschen eine angefangene Nummer.
 
 ### 2. Themenmenü
 
@@ -64,7 +69,7 @@ Auf dem Rechner: **Home → Meine Dokumente → WZT** öffnen. Getestet mit OS *
 
 | Nr | Menüpunkt | Inhalt |
 |---|---|---|
-| 1 | **Rechner** | Werte eingeben und Lösungsweg berechnen (siehe unten) |
+| 1 | **Rechner** | Werte eingeben und Lösungsweg berechnen (siehe unten). In kurzen Listen öffnet die **Ziffer** den Eintrag sofort: `1` = Rechner, `2` = Formeln, `3` = Beispiele, `4` = Theorie |
 | 2 | **Formeln** | alle Formeln des Themas, jede nach jeder Grösse umgestellt, dazu Einheiten und Wertelisten |
 | 3 | **Beispielaufgaben** | fertige Aufgaben: Mit Enter werden die Werte geladen und der Lösungsweg angezeigt |
 | 4 | **Theorie / Merkblatt** | Definitionen, Merkzahlen, Vor- und Nachteile, Antworten auf typische Verständnisfragen |
@@ -110,7 +115,7 @@ Der **blaue Rahmen** zeigt die aktive Spalte. Mit ◄► wechselt man die Spalte
 
 | Nr | Erklärung |
 |---|---|
-| 1 | Dropdown mit allen Einheiten der Grösse. Mit ↑↓ wählen, mit **Enter** übernehmen, mit **Esc** abbrechen |
+| 1 | Dropdown mit allen Einheiten der Grösse (nummeriert). Mit ↑↓ wählen und **Enter**, oder **Ziffer** tippen (wählt und übernimmt sofort). **Esc** bricht ab |
 | 2 | Einheitenfeld der aktiven Zeile (blauer Rahmen) |
 
 ### 7. Berechnen
@@ -174,7 +179,7 @@ Ist die gesuchte Grösse nach einer Formel aufgelöst (z. B. bei Rückwärtsaufg
 
 | Nr | Erklärung |
 |---|---|
-| 1 | Liste der Beispielaufgaben. Mit **Enter** werden die Werte geladen und der Lösungsweg erscheint sofort (Bild unten) |
+| 1 | Liste der Beispielaufgaben. Mit **Enter** oder der **Nummer** werden die Werte geladen und der Lösungsweg erscheint sofort (Bild unten) |
 
 ![Beispiel gelöst](docs/img/13_beispiel_loesung.png)
 
@@ -218,6 +223,7 @@ Ist die gesuchte Grösse nach einer Formel aufgelöst (z. B. bei Rückwärtsaufg
 | Taste | Hauptmenü / Listen | Rechner | Lösungsweg / Texte |
 |---|---|---|---|
 | ↑ ↓ | wählen | Zeile | Zeile scrollen |
+| 0–9 | Nummer wählen: kurze Listen öffnen sofort, lange Listen 1,1 → 11 und Enter | Zahl eintippen | – |
 | ◄ ► | seitenweise | Spalte wechseln (gesucht · Wert · Einheit) | seitenweise |
 | Enter | öffnen | Spalte gesucht: an/aus · Wert: Werteliste · Einheit: Dropdown · Knopf: berechnen | – |
 | = | – | berechnen | – |

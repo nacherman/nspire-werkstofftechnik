@@ -454,6 +454,40 @@ local function wrap(gc, text, maxw)
   return lines
 end
 
+-- ---------------------------------------------------------- Ziffernwahl in Listen
+-- Kurze Listen (<= 9): Ziffer wählt und öffnet sofort.
+-- Lange Listen: Ziffern innerhalb von 1.5 s werden zusammengesetzt (1, 1 -> 11),
+-- ausgewählt wird nur, Enter bestätigt. Ungültige Nummern werden ignoriert.
+local NUM_TIMEOUT = 1500
+local function nowms()
+  if timer and timer.getMilliSecCounter then return timer.getMilliSecCounter() end
+  return os.clock() * 1000
+end
+local function armRepaint()
+  if timer and timer.start then pcall(timer.start, NUM_TIMEOUT / 1000 + 0.1) end
+end
+function numberKey(s, ch, count)
+  if not ch:match("^%d$") or count < 1 then return false end
+  local t = nowms()
+  local buf = ch
+  if s.nbuf and (t - (s.nbufT or 0)) < NUM_TIMEOUT then buf = s.nbuf .. ch end
+  local n = tonumber(buf)
+  if not n or n < 1 or n > count then          -- ungültig: Ziffer allein neu versuchen
+    buf = ch; n = tonumber(ch)
+  end
+  if n < 1 or n > count then s.nbuf = nil; return true end
+  s.sel = n
+  if count <= 9 then
+    s.nbuf = nil
+    s.enter()
+  else
+    s.nbuf, s.nbufT = buf, t
+    armRepaint()
+  end
+  return true
+end
+local function nbufActive(s) return s.nbuf and (nowms() - (s.nbufT or 0)) < NUM_TIMEOUT end
+
 -- ---------------------------------------------------------- Liste
 local function ListScreen(title, items, onEnter, opts)
   opts = opts or {}
@@ -462,7 +496,9 @@ local function ListScreen(title, items, onEnter, opts)
   function s.rows() return math.floor((H - 18 - 14) / RH) end
   function s.paint(gc)
     col(gc, C_BG); gc:fillRect(0, 0, W, H)
-    drawTitle(gc, title, opts.right and opts.right() or nil)
+    local rt = opts.right and opts.right() or nil
+    if opts.numbers and nbufActive(s) then rt = "Nr " .. s.nbuf .. "_" end
+    drawTitle(gc, title, rt)
     local n = s.rows()
     if s.sel < s.top then s.top = s.sel end
     if s.sel > s.top + n - 1 then s.top = s.sel - n + 1 end
@@ -481,14 +517,22 @@ local function ListScreen(title, items, onEnter, opts)
       local yy = 18 + (n * RH - hh) * (s.top - 1) / math.max(1, #items - n)
       col(gc, C_TITLE); gc:fillRect(W - 5, yy, 5, hh)
     end
-    drawFooter(gc, opts.foot or "Pfeile: wählen   Enter: öffnen   Esc: zurück")
+    local foot = opts.foot or "Pfeile: wählen   Enter: öffnen   Esc: zurück"
+    if opts.numbers then
+      foot = (#items <= 9) and ("Ziffer 1-" .. #items .. ": direkt öffnen   " .. foot)
+                           or ("Ziffer: Nr. wählen (1,1=11)   " .. foot)
+    end
+    drawFooter(gc, foot)
   end
-  function s.up() s.sel = s.sel > 1 and s.sel - 1 or #items end
-  function s.down() s.sel = s.sel < #items and s.sel + 1 or 1 end
-  function s.left() s.sel = math.max(1, s.sel - s.rows()) end
-  function s.right() s.sel = math.min(#items, s.sel + s.rows()) end
-  function s.enter() if items[s.sel] then onEnter(items[s.sel], s.sel) end end
-  function s.char(ch) if opts.char then opts.char(ch) end end
+  function s.up() s.nbuf = nil; s.sel = s.sel > 1 and s.sel - 1 or #items end
+  function s.down() s.nbuf = nil; s.sel = s.sel < #items and s.sel + 1 or 1 end
+  function s.left() s.nbuf = nil; s.sel = math.max(1, s.sel - s.rows()) end
+  function s.right() s.nbuf = nil; s.sel = math.min(#items, s.sel + s.rows()) end
+  function s.enter() s.nbuf = nil; if items[s.sel] then onEnter(items[s.sel], s.sel) end end
+  function s.char(ch)
+    if opts.numbers and numberKey(s, ch, #items) then return end
+    if opts.char then opts.char(ch) end
+  end
   return s
 end
 
@@ -609,14 +653,14 @@ function PopupScreen(parent, title, items, cursel, onSelect)
     gc:setColorRGB(255, 255, 255); gc:fillRect(x, y, w, h)
     col(gc, C_TITLE); gc:fillRect(x, y, w, 18)
     gc:setColorRGB(255, 255, 255); font(gc, "b", 10)
-    gc:drawString(fitText(gc, title, w - 8), x + 4, y + 1, "top")
+    gc:drawString(fitText(gc, title .. (nbufActive(s) and ("   Nr " .. s.nbuf .. "_") or ""), w - 8), x + 4, y + 1, "top")
     if s.sel < s.top then s.top = s.sel end
     if s.sel > s.top + n - 1 then s.top = s.sel - n + 1 end
     for i = s.top, math.min(#items, s.top + n - 1) do
       local yy = y + 20 + (i - s.top) * RH
       if i == s.sel then col(gc, C_SEL); gc:fillRect(x + 2, yy, w - 4, RH) end
       gc:setColorRGB(0, 0, 0); font(gc, i == s.sel and "b" or "r", 10)
-      gc:drawString(fitText(gc, items[i], w - 14), x + 6, yy, "top")
+      gc:drawString(fitText(gc, i .. ". " .. items[i], w - 14), x + 6, yy, "top")
     end
     if #items > n then
       gc:setColorRGB(180, 180, 180); gc:fillRect(x + w - 5, y + 20, 4, n * RH)
@@ -632,6 +676,7 @@ function PopupScreen(parent, title, items, cursel, onSelect)
   function s.right() s.sel = math.min(#items, s.sel + 8) end
   function s.enter() STACK[#STACK] = nil; onSelect(s.sel) end
   function s.tab() s.down() end
+  function s.char(ch) numberKey(s, ch, #items) end
   return s
 end
 
@@ -956,7 +1001,8 @@ local function SettingsScreen()
 end
 
 local HELP = [[# Bedienung
-- Hauptmenü: Thema wählen (Enter). Buchstaben tippen startet die Suche.
+- Hauptmenü: Thema mit Pfeilen wählen und Enter, ODER Nummer tippen: 1 springt zu 1, nochmals 1 (innert 1.5 s) springt zu 11, dann Enter. Buchstaben tippen startet die Suche.
+- Kurze Listen (Themenmenü 1-4, Beispiele, Dropdowns): Ziffer tippen öffnet den Eintrag sofort.
 - Thema: Rechner, Formeln (alle Umstellungen), Beispielaufgaben, Theorie/Merkblatt.
 # Rechner
 - Jede Zeile hat 3 Spalten: [Kästchen GESUCHT] [Wert] [Einheit mit Dropdown]. Pfeil links/rechts wechselt die Spalte (blauer Rahmen), Pfeil auf/ab die Zeile.
@@ -988,7 +1034,7 @@ local function MainScreen()
     elseif it.a == "help" then push(TextScreen("Hilfe", theoryLines(HELP))) end
   end, {numbers = true, right = function() return "sig " .. SIG end,
         char = function(ch) if ch:match("^%a$") then push(SearchScreen(ch)) end end,
-        foot = "Pfeile + Enter: Thema   Buchstabe: Suche   Menu: Einstellungen"})
+        foot = "Enter: öffnen   Buchstabe: Suche"})
   return s
 end
 
@@ -1018,6 +1064,10 @@ function on.deleteKey() call("backspace") end
 function on.clearKey() call("clear") end
 function on.escapeKey() pop() end
 function on.charIn(ch) call("char", ch) end
+function on.timer()
+  if timer and timer.stop then timer.stop() end
+  platform.window:invalidate()
+end
 function on.save() return {sig = SIG} end
 function on.restore(t) if type(t) == "table" and tonumber(t.sig) then SIG = tonumber(t.sig) end end
 
