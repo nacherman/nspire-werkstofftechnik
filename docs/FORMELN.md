@@ -18,8 +18,7 @@ Automatisch erzeugt aus `src/data.py` (`python gen_formeln.py`). Jede Umstellung
 | 12 | [El.-chem. Korrosion & Schutz](#t12) | 5 | 18 | 9 |
 | 13 | [Chemische Korrosion (Stöchiom.)](#t13) | 4 | 11 | 2 |
 | 14 | [Piezoeffekt](#t14) | 11 | 33 | 10 |
-| 15 | [Leiter-, Lot- & Isolierstoffe](#t15) | 4 | 15 | 3 |
-| 16 | [Härteprüfung Vergleich & Mohs](#t16) | 0 | 0 | 0 |
+| 15 | [Härteprüfung Vergleich & Mohs](#t15) | 0 | 0 | 0 |
 
 <a id="t1"></a>
 ## 1. Zug & Spannungs-Dehnungs-Diagr.
@@ -497,40 +496,6 @@ Automatisch erzeugt aus `src/data.py` (`python gen_formeln.py`). Jede Umstellung
 **Beispielaufgaben im Programm:** Quarz: d=2.3pC/N, F=100N -> Q · ... U bei C=10 pF · ... U bei C=20 pF (Kabel) · Einzelelement 600pm/V, 100V · Stapel 200 Schichten, 100 V · Blockierkraft 100 N/µm, 8 µm · Arbeit 400 N über 4 µm · Stapelhöhe 200 x 0.1 mm · Nanopos.: 400 pm/V, 1 mV · Uhr: Teilerstufen 32768->1Hz
 
 <a id="t15"></a>
-## 15. Leiter-, Lot- & Isolierstoffe
-
-| Formel | Grundform | Umgestellt |
-|---|---|---|
-| Leiterwiderstand | **R = ρ·l/A** | ρ = R·A/l<br>l = R·A/ρ<br>A = ρ·l/R |
-| Durchschlagfestigkeit | **Ed = U/d** | U = Ed·d<br>d = U/Ed |
-| Kapazität Plattenkondensator | **C = ε0·εr·Ap/dp** | ε0 = C·dp/(εr·Ap)<br>εr = C·dp/(ε0·Ap)<br>Ap = C·dp/(ε0·εr)<br>dp = ε0·εr·Ap/C |
-| Dichte | **ρm = m/V** | m = ρm·V<br>V = m/ρm |
-
-<details><summary>Grössen, Einheiten, Werte-Listen</summary>
-
-| Symbol | Bedeutung | Einheiten (Dropdown) | Werteliste |
-|---|---|---|---|
-| R | Widerstand | Ω, kΩ, MΩ, mΩ |  |
-| ρ | spez. Widerstand | Ω·mm²/m, Ω·m, µΩ·m | Kupfer = 0.0178; Aluminium = 0.0278; Silber = 0.016; Gold = 0.022 |
-| l | Leiterlänge | m, km, cm, mm |  |
-| A | Querschnitt | mm², cm², m² |  |
-| Ed | Durchschlagfestigkeit | kV/mm, V/mm, kV/cm | Papier ca. = 10; Gummi ca. = 25; Luft ca. = 3 |
-| U | Spannung | kV, V |  |
-| d | Dicke Isolierung / Abstand | mm, µm, cm |  |
-| C | Kapazität | F, pF, nF, µF |  |
-| ε0 | el. Feldkonstante | F/m | Standard 8.854e-12 |
-| εr | Permittivitätszahl | 1 | Luft = 1; Papier ca. = 2.5; Glimmer ca. = 6; PVC ca. = 3.5 |
-| Ap | Plattenfläche | m², cm², mm² |  |
-| dp | Plattenabstand | m, mm, µm |  |
-| m | Masse | g, kg |  |
-| V | Volumen | cm³, dm³, m³ |  |
-| ρm | Dichte | g/cm³, kg/dm³, kg/m³ |  |
-
-</details>
-
-**Beispielaufgaben im Programm:** Cu-Leitung 100 m, 1.5 mm² · Isolierung: U=75 V, Ed=15 kV/mm -> d · Plattenkondensator 1 cm², 0.1 mm, εr=2.5
-
-<a id="t16"></a>
-## 16. Härteprüfung Vergleich & Mohs
+## 15. Härteprüfung Vergleich & Mohs
 
 Nur Theorie/Merkblatt (keine Rechenformeln).
