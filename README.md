@@ -1,13 +1,13 @@
 # WZT-Formelrechner für den TI-Nspire CX II
 
-Ein Lua-Programm für den **TI-Nspire CX / CX II (auch CAS)**, das alle Formeln der Werkstofftechnik (Festigkeit, Härteprüfung, Korrosion, Piezoeffekt) enthält und **den vollständigen Lösungsweg** anzeigt: Gegeben → Gesucht → Formel → Umstellung → Eingesetzt mit Einheiten → Resultat.
+Ein Lua-Programm für den **TI-Nspire CX / CX II (auch CAS)**, das alle Formeln der Werkstofftechnik (Festigkeit, Härteprüfung, Korrosion, Piezoeffekt, Leiter- und Isolierstoffe) enthält und **den vollständigen Lösungsweg** anzeigt: Gegeben → Gesucht → Formel → Umstellung → Eingesetzt mit Einheiten → Resultat.
 
-- **15 Themen, 93 Formeln, 265 Umstellungen.** Jede Formel lässt sich nach jeder Grösse auflösen.
+- **16 Themen, 97 Formeln, 280 Umstellungen.** Jede Formel lässt sich nach jeder Grösse auflösen.
 - **Formelketten werden automatisch gelöst.** Beispiel: gegeben sind *d, F, l0, E*, gesucht ist *Δl*. Der Rechner geht über *A → σ → Δl*.
 - **Einheiten per Dropdown** (mm/cm/m, N/kN, N/mm²/Pa/bar, pC/N, µm …), Umrechnung erfolgt automatisch.
 - **Wertelisten** für Werkstoff- und Normwerte: E-Modul, Poisson-Zahl, α, Dichte, Spannungsreihe, Brinell-/Vickers-/Rockwell-Prüfkräfte, Piezo-Konstanten.
 - **Signifikante Stellen** einstellbar, Standard ist 3.
-- **76 Beispielaufgaben** lassen sich direkt laden und rechnen.
+- **83 Beispielaufgaben** lassen sich direkt laden und rechnen.
 - Zu jedem Thema gibt es ein **Merkblatt** mit Theorie und Antworten auf Verständnisfragen.
 - **Suche** über alle Formeln und Stichworte.
 
@@ -54,7 +54,7 @@ Auf dem Rechner: **Home → Meine Dokumente → WZT** öffnen. Getestet mit OS *
 | Nr | Element | Erklärung |
 |---|---|---|
 | 1 | Titelleiste | Programmname, rechts die eingestellten signifikanten Stellen |
-| 2 | Themenliste | 15 Themen plus *Suche*, *Einstellungen*, *Hilfe*. Mit ↑↓ wählen und **Enter**, oder **Nummer tippen**: `1` springt zu 1, nochmals `1` (innert 1,5 s) springt zu 11, dann **Enter**. Rechts in der Titelleiste erscheint dabei «Nr 11_» |
+| 2 | Themenliste | 16 Themen plus *Suche*, *Einstellungen*, *Hilfe*. Mit ↑↓ wählen und **Enter**, oder **Nummer tippen**: `1` springt zu 1, nochmals `1` (innert 1,5 s) springt zu 11, dann **Enter**. Rechts in der Titelleiste erscheint dabei «Nr 11_» |
 | 3 | Bildlaufleiste | zeigt, wo man in der Liste ist (die Liste ist länger als der Bildschirm) |
 | 4 | Fusszeile | Tastenhinweise. Tippt man einen **Buchstaben**, startet direkt die Suche |
 
@@ -253,7 +253,8 @@ Ist die gesuchte Grösse nach einer Formel aufgelöst (z. B. bei Rückwärtsaufg
 | 12 | Elektrochemische Korrosion & Schutz | U = φK − φA · I = j·A · m = M·I·t/(z·F) |
 | 13 | Chemische Korrosion | n = m/M · 4 Me + 3 O2 |
 | 14 | Piezoeffekt | Q = d·F · U = Q/C · Δl = n·d33·U · FBlock = k·Δl0 |
-| 15 | Härteprüfung Vergleich & Mohs | nur Merkblatt |
+| 15 | Leiter-, Lot- & Isolierstoffe | R = ρ·l/A · Ed = U/d · C = ε0·εr·A/d · ρ = m/V (Merkblatt: Kontaktwerkstoffe, Lote, RoHS, Reflow-Löten) |
+| 16 | Härteprüfung Vergleich & Mohs | nur Merkblatt |
 
 Die **vollständige Liste** mit allen Umstellungen, Einheiten und Wertelisten steht in **[`docs/FORMELN.md`](docs/FORMELN.md)**. Eine druckbare Kurzanleitung gibt es als [`docs/WZT_tns_Anleitung.pdf`](docs/WZT_tns_Anleitung.pdf).
 
@@ -284,7 +285,7 @@ Die `.tns` lässt sich aus dem Lua-Quelltext mit [Luna](https://github.com/ndles
 luna dist/WZT.lua dist/WZT.tns
 ```
 
-Alle Umstellungen wurden numerisch gegen die jeweilige Grundformel geprüft (265 Umstellungen, 0 Fehler), und alle 76 Beispielaufgaben liefern die Musterlösung.
+Alle Umstellungen wurden numerisch gegen die jeweilige Grundformel geprüft (280 Umstellungen, 0 Fehler), und alle 83 Beispielaufgaben liefern die Musterlösung.
 
 ---
 

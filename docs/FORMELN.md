@@ -4,13 +4,13 @@ Automatisch erzeugt aus `src/data.py` (`python gen_formeln.py`). Jede Umstellung
 
 | Nr | Thema | Formeln | Umstellungen | Beispiele |
 |---:|---|---:|---:|---:|
-| 1 | [Zug & Spannungs-Dehnungs-Diagr.](#t1) | 9 | 25 | 6 |
+| 1 | [Zug & Spannungs-Dehnungs-Diagr.](#t1) | 9 | 25 | 7 |
 | 2 | [Hooke: σ = E·ε (Stab/Draht)](#t2) | 6 | 18 | 4 |
 | 3 | [Feder: F = D·s](#t3) | 4 | 14 | 4 |
-| 4 | [Reisslänge](#t4) | 5 | 17 | 3 |
+| 4 | [Reisslänge](#t4) | 5 | 17 | 4 |
 | 5 | [Druck p = F/A](#t5) | 3 | 8 | 2 |
 | 6 | [Abscherung τ = F/A](#t6) | 3 | 8 | 4 |
-| 7 | [Querdehnung & Poisson-Zahl](#t7) | 8 | 23 | 5 |
+| 7 | [Querdehnung & Poisson-Zahl](#t7) | 8 | 23 | 7 |
 | 8 | [Wärmedehnung & Wärmespannung](#t8) | 8 | 25 | 3 |
 | 9 | [Brinell HBW](#t9) | 9 | 24 | 6 |
 | 10 | [Vickers HV](#t10) | 11 | 26 | 7 |
@@ -18,7 +18,8 @@ Automatisch erzeugt aus `src/data.py` (`python gen_formeln.py`). Jede Umstellung
 | 12 | [El.-chem. Korrosion & Schutz](#t12) | 5 | 18 | 9 |
 | 13 | [Chemische Korrosion (Stöchiom.)](#t13) | 4 | 11 | 2 |
 | 14 | [Piezoeffekt](#t14) | 11 | 33 | 10 |
-| 15 | [Härteprüfung Vergleich & Mohs](#t15) | 0 | 0 | 0 |
+| 15 | [Leiter-, Lot- & Isolierstoffe](#t15) | 4 | 15 | 3 |
+| 16 | [Härteprüfung Vergleich & Mohs](#t16) | 0 | 0 | 0 |
 
 <a id="t1"></a>
 ## 1. Zug & Spannungs-Dehnungs-Diagr.
@@ -58,7 +59,7 @@ Automatisch erzeugt aus `src/data.py` (`python gen_formeln.py`). Jede Umstellung
 
 </details>
 
-**Beispielaufgaben im Programm:** Aufg.4: S0 bei d0=10 mm · Aufg.5: σ bei F=12500 N, S0=50 · Aufg.6: σzul bei Re=240 · Beispiel: σ bei 3000 N, A=1 cm² · Rückw.: F für σ=250, d0=10 · Rückw.: d0 für F=20kN, σzul=144
+**Beispielaufgaben im Programm:** Aufg.4: S0 bei d0=10 mm · Aufg.5: σ bei F=12500 N, S0=50 · Aufg.6: σzul bei Re=240 · Beispiel: σ bei 3000 N, A=1 cm² · Rückw.: F für σ=250, d0=10 · Rückw.: d0 für F=20kN, σzul=144 · σz bei d=8 mm, F=8 kN
 
 <a id="t2"></a>
 ## 2. Hooke: σ = E·ε (Stab/Draht)
@@ -148,7 +149,7 @@ Automatisch erzeugt aus `src/data.py` (`python gen_formeln.py`). Jede Umstellung
 
 </details>
 
-**Beispielaufgaben im Programm:** Aufgabe: Messingdraht Lr · Rückw.: Rm aus Lr=4.84 km · Spannung in 1 km Stahlseil
+**Beispielaufgaben im Programm:** Aufgabe: Messingdraht Lr · Rückw.: Rm aus Lr=4.84 km · Messing Rm=580, ρ=8.55 -> Lr · Spannung in 1 km Stahlseil
 
 <a id="t5"></a>
 ## 5. Druck p = F/A
@@ -232,7 +233,7 @@ Automatisch erzeugt aus `src/data.py` (`python gen_formeln.py`). Jede Umstellung
 
 </details>
 
-**Beispielaufgaben im Programm:** Aufgabe: Alu-Stab Δd · Aufgabe: Alu-Stab neues d · Frage3: Stahl d0=20, ε=0.5% -> εq · Frage3: neuer Durchmesser · Rückw.: µ aus Messung
+**Beispielaufgaben im Programm:** Aufgabe: Alu-Stab Δd · Aufgabe: Alu-Stab neues d · Frage3: Stahl d0=20, ε=0.5% -> εq · Alu d=8, l=450, µ=0.33, +4 mm: Δd · Alu d=8, l=450, µ=0.33, +4 mm: d · Frage3: neuer Durchmesser · Rückw.: µ aus Messung
 
 <a id="t8"></a>
 ## 8. Wärmedehnung & Wärmespannung
@@ -496,6 +497,40 @@ Automatisch erzeugt aus `src/data.py` (`python gen_formeln.py`). Jede Umstellung
 **Beispielaufgaben im Programm:** Quarz: d=2.3pC/N, F=100N -> Q · ... U bei C=10 pF · ... U bei C=20 pF (Kabel) · Einzelelement 600pm/V, 100V · Stapel 200 Schichten, 100 V · Blockierkraft 100 N/µm, 8 µm · Arbeit 400 N über 4 µm · Stapelhöhe 200 x 0.1 mm · Nanopos.: 400 pm/V, 1 mV · Uhr: Teilerstufen 32768->1Hz
 
 <a id="t15"></a>
-## 15. Härteprüfung Vergleich & Mohs
+## 15. Leiter-, Lot- & Isolierstoffe
+
+| Formel | Grundform | Umgestellt |
+|---|---|---|
+| Leiterwiderstand | **R = ρ·l/A** | ρ = R·A/l<br>l = R·A/ρ<br>A = ρ·l/R |
+| Durchschlagfestigkeit | **Ed = U/d** | U = Ed·d<br>d = U/Ed |
+| Kapazität Plattenkondensator | **C = ε0·εr·Ap/dp** | ε0 = C·dp/(εr·Ap)<br>εr = C·dp/(ε0·Ap)<br>Ap = C·dp/(ε0·εr)<br>dp = ε0·εr·Ap/C |
+| Dichte | **ρm = m/V** | m = ρm·V<br>V = m/ρm |
+
+<details><summary>Grössen, Einheiten, Werte-Listen</summary>
+
+| Symbol | Bedeutung | Einheiten (Dropdown) | Werteliste |
+|---|---|---|---|
+| R | Widerstand | Ω, kΩ, MΩ, mΩ |  |
+| ρ | spez. Widerstand | Ω·mm²/m, Ω·m, µΩ·m | Kupfer = 0.0178; Aluminium = 0.0278; Silber = 0.016; Gold = 0.022 |
+| l | Leiterlänge | m, km, cm, mm |  |
+| A | Querschnitt | mm², cm², m² |  |
+| Ed | Durchschlagfestigkeit | kV/mm, V/mm, kV/cm | Papier ca. = 10; Gummi ca. = 25; Luft ca. = 3 |
+| U | Spannung | kV, V |  |
+| d | Dicke Isolierung / Abstand | mm, µm, cm |  |
+| C | Kapazität | F, pF, nF, µF |  |
+| ε0 | el. Feldkonstante | F/m | Standard 8.854e-12 |
+| εr | Permittivitätszahl | 1 | Luft = 1; Papier ca. = 2.5; Glimmer ca. = 6; PVC ca. = 3.5 |
+| Ap | Plattenfläche | m², cm², mm² |  |
+| dp | Plattenabstand | m, mm, µm |  |
+| m | Masse | g, kg |  |
+| V | Volumen | cm³, dm³, m³ |  |
+| ρm | Dichte | g/cm³, kg/dm³, kg/m³ |  |
+
+</details>
+
+**Beispielaufgaben im Programm:** Cu-Leitung 100 m, 1.5 mm² · Isolierung: U=75 V, Ed=15 kV/mm -> d · Plattenkondensator 1 cm², 0.1 mm, εr=2.5
+
+<a id="t16"></a>
+## 16. Härteprüfung Vergleich & Mohs
 
 Nur Theorie/Merkblatt (keine Rechenformeln).
