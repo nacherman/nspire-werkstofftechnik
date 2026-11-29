@@ -1,0 +1,6 @@
+# Werkzeuge und Generatoren werden nicht veröffentlicht
+src/*.py
+tools/
+__pycache__/
+src/shots/
+*.ppm
